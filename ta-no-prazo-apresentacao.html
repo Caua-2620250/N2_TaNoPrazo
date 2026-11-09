@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d2b">
+  <title>Tá no Prazo — Menos desperdício. Mais economia.</title>
+  <style>
+    :root{
+      --green-950:#102c21;--green-900:#153c2b;--green-800:#1d5238;
+      --green-700:#28734b;--green-500:#68a878;--lime:#d6ef79;
+      --cream:#f5f3e9;--paper:#fffef9;--ink:#1d2b22;--muted:#68756b;
+      --line:rgba(24,61,42,.13);--shadow:0 24px 70px rgba(16,44,33,.12);
+      --radius:28px;--max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .nav{position:fixed;z-index:20;top:0;left:0;right:0;background:rgba(16,44,33,.92);backdrop-filter:blur(16px);color:white;border-bottom:1px solid rgba(255,255,255,.1)}
+    .nav-inner{max-width:var(--max);margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900;letter-spacing:-.7px;font-size:1.2rem;white-space:nowrap}
+    .brand span{color:var(--lime)}
+    .nav-links{display:flex;align-items:center;gap:20px;font-size:.82rem;color:rgba(255,255,255,.8)}
+    .nav-links a:hover{color:var(--lime)}
+    .menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:white;border-radius:12px;padding:7px 11px}
+    .hero{min-height:720px;background:var(--green-950);color:white;position:relative;overflow:hidden;display:flex;align-items:center;padding:140px 24px 100px}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,35,25,.96) 0%,rgba(10,35,25,.86) 44%,rgba(10,35,25,.22) 100%),url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(214,239,121,.25);border-radius:50%;right:-160px;bottom:-260px;box-shadow:0 0 0 50px rgba(214,239,121,.035),0 0 0 100px rgba(214,239,121,.025)}
+    .hero-content{position:relative;z-index:1;max-width:var(--max);width:100%;margin:auto}
+    .eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:2.2px;font-weight:800;color:var(--green-700)}
+    .hero .eyebrow{color:var(--lime)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(3.6rem,9vw,7.8rem);line-height:.92;letter-spacing:-.075em;margin:20px 0 22px;max-width:760px}
+    h1 span{color:var(--lime)}
+    .hero-sub{font-size:clamp(1.05rem,2vw,1.35rem);color:rgba(255,255,255,.83);max-width:590px}
+    .hero-tagline{font-size:1rem;font-weight:800;letter-spacing:.4px;margin:30px 0}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font-weight:800;font-size:.9rem;transition:.25s;cursor:pointer;border:1px solid transparent}
+    .btn-primary{background:var(--lime);color:var(--green-950)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(214,239,121,.2)}
+    .btn-ghost{border-color:rgba(255,255,255,.35);color:white}
+    .btn-ghost:hover{background:rgba(255,255,255,.1)}
+    .hero-authors{margin-top:58px;color:rgba(255,255,255,.62);font-size:.82rem}
+    .hero-authors strong{display:block;color:white;font-size:.9rem;margin-bottom:5px}
+    .section{padding:110px 24px}
+    .section-inner{max-width:var(--max);margin:auto}
+    .section-head{max-width:720px;margin-bottom:52px}
+    .section-head h2{font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.02;letter-spacing:-.06em;margin:12px 0 18px}
+    .section-head p{font-size:1.08rem;color:var(--muted);max-width:650px}
+    .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+    .problem-photo{min-height:500px;border-radius:var(--radius);overflow:hidden;position:relative;background:url('https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1100&q=85') center/cover}
+    .photo-label{position:absolute;left:22px;bottom:22px;background:rgba(16,44,33,.9);color:white;padding:13px 17px;border-radius:16px;font-size:.86rem;font-weight:700;max-width:250px}
+    .problem-content{display:grid;gap:14px}
+    .stat-card{background:var(--green-900);color:white;border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;justify-content:center;min-height:190px}
+    .stat-card .number{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;letter-spacing:-.07em;line-height:1;color:var(--lime)}
+    .stat-card p{margin:12px 0 0;color:rgba(255,255,255,.8);max-width:330px}
+    .problem-point{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+    .problem-point h3{font-size:1.05rem;margin-bottom:6px}
+    .problem-point p{margin:0;color:var(--muted);font-size:.94rem}
+    .three-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .info-card{background:var(--paper);padding:28px;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(16,44,33,.035)}
+    .icon{width:48px;height:48px;border-radius:15px;background:#e8f1df;display:grid;place-items:center;font-size:1.45rem;margin-bottom:22px}
+    .info-card h3{font-size:1.2rem;margin-bottom:9px}
+    .info-card p{color:var(--muted);font-size:.94rem;margin:0}
+    .audience{background:#e9eddf}
+    .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .audience-card{border-radius:var(--radius);overflow:hidden;background:var(--paper);display:grid;grid-template-rows:230px auto}
+    .audience-card img{width:100%;height:230px;object-fit:cover}
+    .audience-body{padding:28px}
+    .audience-body h3{font-size:1.5rem;margin-bottom:12px}
+    .audience-body ul{padding-left:19px;margin:0;color:var(--muted)}
+    .audience-body li{margin:8px 0}
+    .focus-note{margin-top:22px;padding:22px 26px;border-radius:20px;background:var(--green-900);color:white}
+    .focus-note strong{color:var(--lime)}
+    .solution{background:var(--green-950);color:white;position:relative;overflow:hidden}
+    .solution .section-head p{color:rgba(255,255,255,.68)}
+    .solution .eyebrow{color:var(--lime)}
+    .solution-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+    .phone-scene{min-height:570px;border-radius:32px;background:linear-gradient(145deg,#244f38,#102c21);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .phone-scene:before,.phone-scene:after{content:"";position:absolute;border:1px solid rgba(214,239,121,.18);border-radius:50%;width:440px;height:440px}
+    .phone-scene:after{width:540px;height:540px}
+    .phone{width:250px;background:#f9f8f1;border-radius:34px;padding:12px;box-shadow:0 28px 70px rgba(0,0,0,.35);position:relative;z-index:1;transform:rotate(-4deg)}
+    .phone-top{height:18px;width:76px;border-radius:20px;background:#d8ddd3;margin:0 auto 12px}
+    .app-head{background:var(--green-900);border-radius:22px;padding:18px;color:white}
+    .app-head small{color:var(--lime);font-weight:800}
+    .app-head h3{font-size:1.4rem;margin:7px 0 0}
+    .app-search{background:#edf0e8;border-radius:12px;padding:10px;margin:12px 0;color:#748074;font-size:.7rem}
+    .offer{display:flex;gap:10px;background:white;border-radius:14px;padding:9px;margin:9px 0;box-shadow:0 4px 12px rgba(0,0,0,.05);color:#1d2b22}
+    .offer img{width:58px;height:58px;border-radius:10px;object-fit:cover}
+    .offer b{display:block;font-size:.73rem}
+    .offer small{font-size:.64rem;color:#6b786e}
+    .price{font-size:.78rem;font-weight:900;color:#28734b;margin-top:3px}
+    .app-caption{font-size:.64rem;color:#647167;text-align:center;margin:12px 0 3px}
+    .feature-list{display:grid;gap:16px}
+    .feature{display:grid;grid-template-columns:46px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.13)}
+    .feature:last-child{border:0}
+    .feature .icon{margin:0;background:rgba(214,239,121,.13);color:var(--lime)}
+    .feature h3{margin:0 0 5px;font-size:1.08rem}
+    .feature p{margin:0;color:rgba(255,255,255,.67);font-size:.92rem}
+    .flow{background:var(--paper)}
+    .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative}
+    .step{padding:24px 18px;border-radius:20px;background:#f0f2e9;border:1px solid var(--line);position:relative}
+    .step-num{font-size:.72rem;letter-spacing:1px;font-weight:900;color:var(--green-700)}
+    .step h3{font-size:1rem;line-height:1.2;margin:14px 0 9px}
+    .step p{font-size:.86rem;color:var(--muted);margin:0}
+    .step-arrow{position:absolute;right:-14px;top:36px;z-index:2;color:var(--green-700);font-size:1.2rem}
+    .benefits{background:#e9eddf}
+    .benefit-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .benefit-image{height:480px;border-radius:var(--radius);object-fit:cover;width:100%}
+    .benefit-list{display:grid;gap:16px}
+    .benefit-item{display:flex;gap:15px;align-items:flex-start;background:rgba(255,255,255,.68);padding:20px;border-radius:18px}
+    .check{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--green-900);color:var(--lime);font-weight:900}
+    .benefit-item h3{font-size:1rem;margin:0 0 4px}
+    .benefit-item p{font-size:.9rem;color:var(--muted);margin:0}
+    .roadmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .roadmap-card{padding:24px;border-radius:22px;border:1px solid var(--line);background:var(--paper)}
+    .roadmap-card .future{font-size:.72rem;font-weight:900;color:var(--green-700);letter-spacing:1.3px}
+    .roadmap-card h3{margin:10px 0 7px}
+    .roadmap-card p{margin:0;color:var(--muted);font-size:.9rem}
+    .closing{padding:100px 24px;background:var(--green-950);color:white;text-align:center;position:relative;overflow:hidden}
+    .closing-inner{max-width:800px;margin:auto;position:relative;z-index:1}
+    .closing h2{font-size:clamp(3rem,8vw,6.2rem);line-height:.95;letter-spacing:-.07em;margin:15px 0 20px}
+    .closing h2 span{color:var(--lime)}
+    .closing p{color:rgba(255,255,255,.72);font-size:1.08rem}
+    .closing .authors{margin-top:45px;font-size:.83rem;color:rgba(255,255,255,.55)}
+    footer{padding:18px 24px;background:#0b2118;color:rgba(255,255,255,.55);text-align:center;font-size:.75rem}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .progress{position:fixed;top:0;left:0;height:3px;background:var(--lime);width:0;z-index:30}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:58px;left:0;right:0;background:var(--green-950);padding:18px 24px;flex-direction:column;align-items:flex-start}
+      .nav-links.open{display:flex}.menu-btn{display:block}
+      .problem-grid,.solution-grid,.benefit-layout{grid-template-columns:1fr}
+      .problem-photo{min-height:340px}.phone-scene{min-height:500px}
+      .steps{grid-template-columns:1fr 1fr}.step-arrow{display:none}
+      .three-cards,.roadmap-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:560px){
+      .section{padding:78px 18px}.hero{min-height:670px;padding:125px 20px 75px}
+      .nav-inner{padding:12px 18px}.hero-authors{margin-top:38px}
+      .three-cards,.audience-grid,.roadmap-grid,.steps{grid-template-columns:1fr}
+      .audience-card{grid-template-rows:190px auto}.audience-card img{height:190px}
+      .phone-scene{min-height:470px}.benefit-image{height:330px}
+      .section-head{margin-bottom:34px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio">Tá no <span>Prazo.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#problema">O problema</a><a href="#nicho">Nicho</a><a href="#solucao">A solução</a>
+        <a href="#funcionamento">Funcionamento</a><a href="#beneficios">Benefícios</a><a href="#futuro">Futuro</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="eyebrow">Tecnologia contra o desperdício de alimentos</div>
+      <h1>Tá no <span>Prazo.</span></h1>
+      <p class="hero-sub">Uma conexão inteligente entre mercados e consumidores para transformar produtos próximos da validade em oportunidades.</p>
+      <div class="hero-tagline">Menos desperdício. Mais economia.</div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#problema">Conheça o projeto ↓</a>
+        <a class="btn btn-ghost" href="#solucao">Veja a solução</a>
+      </div>
+      <div class="hero-authors">
+        <strong>Projeto Multidisciplinar Integrador I</strong>
+        Cauã Pereira de Campos • Felipe Martini • Andre Monteiro • Lucas Rodrigues de Freitas
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="problema">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div class="eyebrow">01 · Contexto & problema</div>
+          <h2>Alimentos que poderiam estar na mesa acabam no lixo.</h2>
+          <p>Produtos em boas condições deixam de ser vendidos por estarem próximos da data de validade. Sem um canal rápido para divulgar essas ofertas, o mercado perde dinheiro e alimentos próprios para consumo são desperdiçados.</p>
+        </div>
+        <div class="problem-grid">
+          <div class="problem-photo reveal">
+            <div class="photo-label">Oportunidades de venda que podem se transformar em desperdício.</div>
+          </div>
+          <div class="problem-content">
+            <div class="stat-card reveal">
+              <div class="number">R$ 7,6 bilhões</div>
+              <p>Prejuízo anual estimado no material do projeto com alimentos próprios para consumo descartados no varejo supermercadista.</p>
+            </div>
+            <article class="problem-point reveal">
+              <h3>01. Descarte prematuro</h3>
+              <p>Produtos próximos do vencimento podem ser descartados quando não existe uma forma eficiente de alcançar compradores a tempo.</p>
+            </article>
+            <article class="problem-point reveal">
+              <h3>02. Impacto ambiental</h3>
+              <p>Também são desperdiçados os recursos utilizados na produção, como água e terra, além dos impactos associados ao descarte.</p>
+            </article>
+            <article class="problem-point reveal">
+              <h3>03. Prejuízo para todos</h3>
+              <p>Enquanto o estabelecimento perde parte do investimento, consumidores deixam de encontrar produtos de qualidade por preços mais acessíveis.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section audience" id="nicho">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div class="eyebrow">02 · Público-alvo & nicho</div>
+          <h2>Dois públicos. Uma oportunidade em comum.</h2>
+          <p>A solução conecta quem precisa vender produtos próximos da validade com quem procura economizar nas compras do dia a dia.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85" alt="Corredor de mercado com alimentos e produtos frescos">
+            <div class="audience-body">
+              <div class="eyebrow">Público 01 · Vendedor</div>
+              <h3>Mercados e comerciantes</h3>
+              <ul>
+                <li>Pequenos supermercados e mercados de bairro.</li>
+                <li>Estabelecimentos que precisam dar saída a produtos próximos da validade.</li>
+                <li>Comerciantes que desejam recuperar parte do valor investido e reduzir perdas.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="audience-card reveal">
+            <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=1000&q=85" alt="Pessoa escolhendo alimentos frescos para uma refeição">
+            <div class="audience-body">
+              <div class="eyebrow">Público 02 · Comprador</div>
+              <h3>Consumidores e famílias</h3>
+              <ul>
+                <li>Pessoas que procuram economizar no orçamento doméstico.</li>
+                <li>Consumidores interessados em ofertas próximas de sua região.</li>
+                <li>Quem deseja escolher pequenas ou grandes quantidades conforme a necessidade.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="focus-note reveal"><strong>Foco inicial:</strong> nesta etapa, o projeto prioriza mercados e consumidores locais. A expansão para padarias, restaurantes e redes maiores poderá acontecer conforme a solução evoluir e receber feedback.</div>
+      </div>
+    </section>
+
+    <section class="section solution" id="solucao">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div class="eyebrow">03 · A ideia / solução</div>
+          <h2>Um aplicativo que aproxima oferta e oportunidade.</h2>
+          <p>O Tá no Prazo será uma plataforma com dois tipos de acesso: um para os estabelecimentos anunciarem produtos e outro para os consumidores encontrarem ofertas.</p>
+        </div>
+        <div class="solution-grid">
+          <div class="phone-scene reveal" aria-label="Representação ilustrativa de um aplicativo de ofertas">
+            <div class="phone">
+              <div class="phone-top"></div>
+              <div class="app-head"><small>TÁ NO PRAZO</small><h3>Ofertas perto de você</h3></div>
+              <div class="app-search">⌕  Buscar produtos ou mercados</div>
+              <div class="offer">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=180&q=80" alt="Legumes frescos">
+                <div><b>Kit de legumes</b><small>Mercado do Bairro</small><div class="price">Oferta especial</div></div>
+              </div>
+              <div class="offer">
+                <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=180&q=80" alt="Pães">
+                <div><b>Pães selecionados</b><small>Mercado Central</small><div class="price">Preço reduzido</div></div>
+              </div>
+              <div class="offer">
+                <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=180&q=80" alt="Maçãs">
+                <div><b>Maçãs</b><small>Mercado da Praça</small><div class="price">Oferta do dia</div></div>
+              </div>
+              <div class="app-caption">Demonstração ilustrativa — não é uma tela funcional.</div>
+            </div>
+          </div>
+          <div class="feature-list">
+            <article class="feature reveal">
+              <div class="icon">🏪</div><div><h3>Painel do mercado (vendedor)</h3><p>Cadastro do estabelecimento, inclusão de produtos com fotos e quantidades, definição dos descontos e acompanhamento dos anúncios e estoques.</p></div>
+            </article>
+            <article class="feature reveal">
+              <div class="icon">🛒</div><div><h3>Painel do consumidor (comprador)</h3><p>Busca de ofertas na região, consulta às informações do mercado e escolha flexível da quantidade de produtos.</p></div>
+            </article>
+            <article class="feature reveal">
+              <div class="icon">📍</div><div><h3>Informações para decidir</h3><p>O consumidor poderá consultar localização, horário de funcionamento, formas de contato e disponibilidade dos produtos.</p></div>
+            </article>
+            <article class="feature reveal">
+              <div class="icon">📦</div><div><h3>Reserva e retirada</h3><p>A proposta prevê uma reserva simples dos produtos, com possibilidade de retirada no estabelecimento ou entrega, conforme a opção oferecida pelo mercado.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section flow" id="funcionamento">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div class="eyebrow">04 · Fluxo operacional</div>
+          <h2>Do produto parado à venda concluída.</h2>
+          <p>O processo foi pensado para ser direto: o mercado anuncia, o consumidor encontra a oferta e o produto ganha uma nova oportunidade de venda.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-num">PASSO 01</div><h3>Cadastro do produto</h3><p>O mercado cadastra o item próximo da validade, incluindo fotos e quantidade disponível.</p><span class="step-arrow">→</span></article>
+          <article class="step reveal"><div class="step-num">PASSO 02</div><h3>Define o desconto</h3><p>O próprio estabelecimento escolhe a porcentagem de desconto que deseja oferecer.</p><span class="step-arrow">→</span></article>
+          <article class="step reveal"><div class="step-num">PASSO 03</div><h3>Publica no app</h3><p>A oferta fica disponível para os consumidores que procuram oportunidades na região.</p><span class="step-arrow">→</span></article>
+          <article class="step reveal"><div class="step-num">PASSO 04</div><h3>Consumidor compra</h3><p>O cliente escolhe a quantidade desejada e realiza a solicitação pelo aplicativo.</p><span class="step-arrow">→</span></article>
+          <article class="step reveal"><div class="step-num">PASSO 05</div><h3>Retirada ou entrega</h3><p>O produto é retirado no mercado ou entregue ao consumidor, conforme a opção disponível.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benefits" id="beneficios">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div class="eyebrow">05 · Proposta de valor</div>
+          <h2>Todo mundo ganha quando o alimento é aproveitado.</h2>
+          <p>A proposta de valor do Tá no Prazo é transformar um problema de estoque em uma oportunidade de economia, venda e consumo mais consciente.</p>
+        </div>
+        <div class="benefit-layout">
+          <img class="benefit-image reveal" src="https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=1100&q=85" alt="Sacolas com alimentos frescos e compras de mercado">
+          <div class="benefit-list">
+            <article class="benefit-item reveal"><div class="check">✓</div><div><h3>Menos perdas para o comerciante</h3><p>O mercado pode recuperar parte do investimento em produtos que poderiam acabar descartados.</p></div></article>
+            <article class="benefit-item reveal"><div class="check">✓</div><div><h3>Mais economia para o consumidor</h3><p>Famílias encontram produtos de qualidade com preços reduzidos e flexibilidade nas quantidades.</p></div></article>
+            <article class="benefit-item reveal"><div class="check">✓</div><div><h3>Melhor aproveitamento dos alimentos</h3><p>Mais produtos podem chegar ao consumidor em vez de serem desperdiçados.</p></div></article>
+            <article class="benefit-item reveal"><div class="check">✓</div><div><h3>Consumo consciente</h3><p>A tecnologia incentiva escolhas que conciliam economia e responsabilidade socioambiental.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="futuro">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div class="eyebrow">06 · Roadmap & futuro</div>
+          <h2>Uma solução que pode evoluir junto com seus usuários.</h2>
+          <p>Com a validação da proposta e o retorno de mercados e consumidores, novas funcionalidades poderão ampliar a experiência.</p>
+        </div>
+        <div class="roadmap-grid">
+          <article class="roadmap-card reveal"><div class="future">EVOLUÇÃO 01</div><h3>📍 Geolocalização interativa</h3><p>Visualização de ofertas e estabelecimentos parceiros em um mapa.</p></article>
+          <article class="roadmap-card reveal"><div class="future">EVOLUÇÃO 02</div><h3>🔔 Notificações push</h3><p>Alertas personalizados sobre novas ofertas e produtos favoritos.</p></article>
+          <article class="roadmap-card reveal"><div class="future">EVOLUÇÃO 03</div><h3>🔎 Filtros avançados</h3><p>Busca por categorias, como hortifrúti, padaria e frios, e por faixa de preço.</p></article>
+          <article class="roadmap-card reveal"><div class="future">EVOLUÇÃO 04</div><h3>⭐ Avaliações de lojas</h3><p>Reputação dos estabelecimentos construída a partir do feedback dos clientes.</p></article>
+          <article class="roadmap-card reveal"><div class="future">EVOLUÇÃO 05</div><h3>💳 Pagamento integrado</h3><p>Pagamentos pelo aplicativo e histórico de economia do usuário.</p></article>
+          <article class="roadmap-card reveal"><div class="future">EVOLUÇÃO 06</div><h3>🌱 Relatórios ESG</h3><p>Métricas para os mercados acompanharem alimentos aproveitados e impactos evitados.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="closing">
+    <div class="closing-inner reveal">
+      <div class="eyebrow">Tecnologia com propósito</div>
+      <h2>Tá no <span>Prazo.</span></h2>
+      <p>Uma solução tecnológica para transformar produtos próximos da validade em oportunidades para comerciantes e consumidores.</p>
+      <h2 style="font-size:clamp(2.6rem,6vw,4.2rem);margin-top:55px">Obrigado!</h2>
+      <p>Estamos prontos para responder às suas dúvidas e sugestões.</p>
+      <div class="authors">Cauã Pereira de Campos • Felipe Martini • Andre Monteiro • Lucas Rodrigues de Freitas</div>
+    </div>
+  </section>
+  <footer>Tá no Prazo · Menos desperdício. Mais economia. | Projeto Multidisciplinar Integrador I</footer>
+
+  <script>
+    // Animação de entrada dos elementos conforme aparecem na tela.
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Barra de progresso da página.
+    const progress = document.getElementById('progress');
+    function updateProgress(){
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // Menu compacto em telas menores.
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  </script>
+</body>
+</html>
