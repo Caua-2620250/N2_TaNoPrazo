@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tá no Prazo — Menos desperdício. Mais economia.</title>
+  <meta name="description" content="Tá no Prazo: plataforma web que conecta mercados e compradores para vender, com desconto, produtos próximos da validade. Projeto Multidisciplinar Integrador I — ADS UniCesusc.">
+  <meta name="theme-color" content="#102c21">
+
+  <!-- Favicon simples em SVG: quadrado verde com um "T" verde-limão -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102c21'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='900' fill='%23d6ef79' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonte Inter (Google Fonts). O preconnect adianta a conexão com os servidores da fonte. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap">
+
+  <!-- A imagem do hero aparece logo de cara, então pedimos para o navegador baixá-la antes -->
+  <link rel="preload" as="image" href="img/hero-hortifruti.jpg">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Marca que o JavaScript está ativo. Fica aqui (e não no main.js) para rodar
+       antes da página aparecer; assim as animações .reveal não "piscam".
+       Sem JS, essa classe não existe e todo o conteúdo fica visível. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Link escondido que aparece ao usar Tab: pula direto para o conteúdo -->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ===================== CABEÇALHO / MENU ===================== -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio">Tá no <span>Prazo.</span></a>
+      <button class="menu-btn" id="menuBtn" type="button"
+              aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Seções da página">
+        <a href="#problema">O problema</a>
+        <a href="#nicho">Nicho</a>
+        <a href="#solucao">A solução</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#experimente">Experimente</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#modelo">Sustentação</a>
+        <a href="#futuro">Futuro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-inicio" tabindex="-1">
+      <div class="hero-content">
+        <p class="eyebrow">Tecnologia contra o desperdício de alimentos</p>
+        <h1 id="titulo-inicio">Tá no <span>Prazo.</span></h1>
+        <p class="hero-sub">Uma plataforma web que conecta mercados e compradores: o mercado anuncia produtos próximos da validade com desconto, e quem compra reserva e retira direto na loja.</p>
+        <p class="hero-tagline">Menos desperdício. Mais economia.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#problema">Conheça o projeto <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#solucao">Veja a solução</a>
+        </div>
+        <div class="hero-authors">
+          <strong>Projeto Multidisciplinar Integrador I · ADS · UniCesusc</strong>
+          Cauã Pereira de Campos • Felipe Martini • Andre Monteiro • Lucas Rodrigues de Freitas
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 01 · O PROBLEMA ===================== -->
+    <section class="section" id="problema" aria-labelledby="titulo-problema" tabindex="-1">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 · Contexto &amp; problema</p>
+          <h2 id="titulo-problema">Alimentos que poderiam estar na mesa acabam no lixo.</h2>
+          <p>Produtos em boas condições deixam de ser vendidos por estarem próximos da data de validade. Sem um canal rápido para divulgar essas ofertas, o mercado perde dinheiro e alimentos próprios para consumo são desperdiçados.</p>
+        </div>
+        <div class="problem-grid">
+          <div class="problem-photo reveal">
+            <img src="img/problema-feira.jpg" width="1100" height="1000" loading="lazy"
+                 alt="Banca de hortifrúti cheia de frutas e legumes frescos à venda">
+            <p class="photo-label">Oportunidades de venda que podem se transformar em desperdício.</p>
+          </div>
+          <div class="problem-content">
+            <div class="stat-card reveal">
+              <p class="number">R$ 7,6 bilhões</p><!-- TODO: citar fonte -->
+              <p>Prejuízo anual estimado no material do projeto com alimentos próprios para consumo descartados no varejo supermercadista.</p>
+            </div>
+            <article class="problem-point reveal">
+              <h3>01. Descarte prematuro</h3>
+              <p>Produtos próximos do vencimento podem ser descartados quando não existe uma forma eficiente de alcançar compradores a tempo.</p>
+            </article>
+            <article class="problem-point reveal">
+              <h3>02. Impacto ambiental</h3>
+              <p>Também são desperdiçados os recursos utilizados na produção, como água e terra, além dos impactos associados ao descarte.</p>
+            </article>
+            <article class="problem-point reveal">
+              <h3>03. Prejuízo para todos</h3>
+              <p>Enquanto o estabelecimento perde parte do investimento, consumidores deixam de encontrar produtos de qualidade por preços mais acessíveis.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 · NICHO ===================== -->
+    <section class="section audience" id="nicho" aria-labelledby="titulo-nicho" tabindex="-1">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">02 · Público-alvo &amp; nicho</p>
+          <h2 id="titulo-nicho">Dois públicos. Uma oportunidade em comum.</h2>
+          <p>A plataforma conecta quem precisa vender produtos próximos da validade com quem quer comprar mais barato, seja para casa, seja para um restaurante ou evento.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <img src="img/publico-mercado.jpg" width="1000" height="460" loading="lazy"
+                 alt="Corredor iluminado de supermercado com prateleiras cheias de produtos">
+            <div class="audience-body">
+              <p class="eyebrow">Público 01 · Vendedor</p>
+              <h3>Mercados grandes e pequenos</h3>
+              <ul>
+                <li>Supermercados, redes e mercados de bairro.</li>
+                <li>Estabelecimentos que precisam dar saída a produtos próximos da validade.</li>
+                <li>Quem deseja recuperar parte do valor investido e reduzir perdas, vendendo ou doando.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="audience-card reveal">
+            <img src="img/publico-compradores.jpg" width="1000" height="460" loading="lazy"
+                 alt="Pessoas reunidas em volta de uma mesa de restaurante, comendo e conversando">
+            <div class="audience-body">
+              <p class="eyebrow">Público 02 · Comprador</p>
+              <h3>Famílias, restaurantes e eventos</h3>
+              <ul>
+                <li>Consumidores e famílias que querem economizar no dia a dia.</li>
+                <li>Restaurantes e eventos, que usam grande quantidade no mesmo dia e podem comprar em lote.</li>
+                <li>Qualquer pessoa da região interessada em ofertas próximas.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="focus-note reveal"><strong>Um só tipo de comprador:</strong> não existe categoria separada para empresas. Um restaurante é um usuário comum que compra em lote; cada um escolhe comprar por unidade, pack ou lote.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 03 · A SOLUÇÃO ===================== -->
+    <section class="section solution" id="solucao" aria-labelledby="titulo-solucao" tabindex="-1">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">03 · A ideia / solução</p>
+          <h2 id="titulo-solucao">Uma plataforma que aproxima oferta e oportunidade.</h2>
+          <p>O Tá no Prazo é um site com dois perfis: o mercado anuncia e o comprador encontra e reserva. A plataforma só faz a conexão; pagamento e retirada são combinados direto com a loja.</p>
+        </div>
+        <div class="solution-grid">
+
+          <!-- Mockup do feed (estático). role="img" faz o leitor de tela ler só a descrição. -->
+          <div class="phone-scene reveal">
+            <div class="phone" role="img"
+                 aria-label="Tela ilustrativa do feed do Tá no Prazo com quatro ofertas: kit de legumes de R$ 18,90 por R$ 11,34, com 40% de desconto, vence em 2 dias; lote de 10 pães franceses de R$ 12,00 por R$ 6,00, com 50% de desconto, vence em 3 dias; pack com 6 litros de leite de R$ 35,40 por R$ 28,32, com 20% de desconto, vence em 12 dias; e maçãs para doação, a R$ 0,00, vencem em 1 dia.">
+              <div class="phone-top"></div>
+              <div class="app-head"><small>TÁ NO PRAZO</small><p class="app-title">Ofertas perto de você</p></div>
+              <div class="app-search">⌕ Buscar produtos ou mercados</div>
+
+              <!-- Oferta 1: unidade, urgência alta (vermelho) -->
+              <div class="offer">
+                <div class="offer-top">
+                  <span class="badge badge--urgente">Vence em 2 dias</span>
+                  <span class="offer-date">Val. 27/11</span>
+                </div>
+                <div class="offer-body">
+                  <img src="img/oferta-legumes.jpg" width="160" height="160" alt="" loading="lazy">
+                  <div>
+                    <b>Kit de legumes</b>
+                    <small>Mercado Bom Preço</small>
+                    <div class="offer-prices">
+                      <span class="price">R$ 11,34</span><s>R$ 18,90</s><span class="discount">-40%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Oferta 2: lote, urgência média (amarelo) -->
+              <div class="offer">
+                <div class="offer-top">
+                  <span class="badge badge--atencao">Vence em 3 dias</span>
+                  <span class="offer-date">Val. 28/11</span>
+                </div>
+                <div class="offer-body">
+                  <img src="img/oferta-paes.jpg" width="160" height="160" alt="" loading="lazy">
+                  <div>
+                    <b>Pão francês <span class="tag">Lote 10 un.</span></b>
+                    <small>Mercado Central</small>
+                    <div class="offer-prices">
+                      <span class="price">R$ 6,00</span><s>R$ 12,00</s><span class="discount">-50%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Oferta 3: pack, validade longa (verde) -->
+              <div class="offer">
+                <div class="offer-top">
+                  <span class="badge badge--tranquilo">Vence em 12 dias</span>
+                  <span class="offer-date">Val. 07/12</span>
+                </div>
+                <div class="offer-body">
+                  <img src="img/oferta-leite.jpg" width="160" height="160" alt="" loading="lazy">
+                  <div>
+                    <b>Leite 1 L <span class="tag">Pack 6 un.</span></b>
+                    <small>Mercado da Praça</small>
+                    <div class="offer-prices">
+                      <span class="price">R$ 28,32</span><s>R$ 35,40</s><span class="discount">-20%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Oferta 4: doação (valor zero) -->
+              <div class="offer offer--doacao">
+                <div class="offer-top">
+                  <span class="badge badge--urgente">Vence em 1 dia</span>
+                  <span class="offer-date">Val. 26/11</span>
+                </div>
+                <div class="offer-body">
+                  <img src="img/oferta-macas.jpg" width="160" height="160" alt="" loading="lazy">
+                  <div>
+                    <b>Maçãs 2 kg <span class="tag tag--doacao">Doação</span></b>
+                    <small>Mercado Bom Preço</small>
+                    <div class="offer-prices">
+                      <span class="price">R$ 0,00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="app-caption">Tela ilustrativa — não é uma tela funcional.</p>
+            </div>
+          </div>
+
+          <!-- Lista de recursos -->
+          <div class="feature-list">
+            <article class="feature reveal">
+              <div class="icon"><span aria-hidden="true">🏪</span></div>
+              <div>
+                <h3>Perfil e cadastro do mercado</h3>
+                <p>Página de produtos e página “Sobre” com localização, e-mail e contato dos responsáveis. No cadastro: foto, nome, descrição, validade e preço normal. O mercado digita a % de desconto e o preço final é calculado na hora.</p>
+              </div>
+            </article>
+            <article class="feature reveal">
+              <div class="icon"><span aria-hidden="true">📦</span></div>
+              <div>
+                <h3>Unidade, pack ou lote</h3>
+                <p>O mesmo produto pode ser anunciado de várias formas: uma unidade para a família, um pack ou um lote para o restaurante.</p>
+              </div>
+            </article>
+            <article class="feature reveal">
+              <div class="icon"><span aria-hidden="true">🔎</span></div>
+              <div>
+                <h3>Feed com busca e selo de validade</h3>
+                <p>As ofertas mais próximas aparecem primeiro, com busca por produto e por mercado. Cada oferta mostra a data de vencimento e um selo de dias restantes.</p>
+              </div>
+            </article>
+            <article class="feature reveal">
+              <div class="icon"><span aria-hidden="true">🛒</span></div>
+              <div>
+                <h3>Perfil do comprador e reserva com prazo</h3>
+                <p>O perfil do comprador tem “Sobre” e avaliação, para o mercado saber com quem negocia. A reserva tem prazo de retirada: se ninguém buscar a tempo, o produto volta ao feed.</p>
+              </div>
+            </article>
+            <article class="feature reveal">
+              <div class="icon"><span aria-hidden="true">⭐</span></div>
+              <div>
+                <h3>Avaliação mútua</h3>
+                <p>Depois da retirada, mercado e comprador se avaliam. Assim os dois lados constroem reputação.</p>
+              </div>
+            </article>
+            <article class="feature reveal">
+              <div class="icon"><span aria-hidden="true">🤝</span></div>
+              <div>
+                <h3>Doação</h3>
+                <p>O mercado pode anunciar um produto com valor zero ou buscar uma ONG cadastrada no site para entrar em contato.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 · COMO FUNCIONA ===================== -->
+    <section class="section flow" id="como-funciona" aria-labelledby="titulo-como-funciona" tabindex="-1">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">04 · Como funciona</p>
+          <h2 id="titulo-como-funciona">Do produto parado à retirada no mercado.</h2>
+          <p>O processo é direto: o mercado anuncia, o comprador reserva e o produto ganha uma nova chance antes de vencer.</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><p class="step-num">PASSO 01</p><h3>Mercado cadastra o produto</h3><p>Foto, nome, descrição, data de validade e preço normal, por unidade, pack ou lote.</p><span class="step-arrow" aria-hidden="true">→</span></li>
+          <li class="step reveal"><p class="step-num">PASSO 02</p><h3>Define o desconto</h3><p>O mercado digita a porcentagem e o preço final é calculado na hora.</p><span class="step-arrow" aria-hidden="true">→</span></li>
+          <li class="step reveal"><p class="step-num">PASSO 03</p><h3>Oferta aparece no feed</h3><p>Com o selo de dias para vencer, para quem estiver por perto.</p><span class="step-arrow" aria-hidden="true">→</span></li>
+          <li class="step reveal"><p class="step-num">PASSO 04</p><h3>Comprador reserva</h3><p>Adiciona ao carrinho e confirma a reserva, que tem prazo de retirada.</p><span class="step-arrow" aria-hidden="true">→</span></li>
+          <li class="step reveal"><p class="step-num">PASSO 05</p><h3>Retira e paga no mercado</h3><p>O pagamento é feito na loja ou como for combinado com ela.</p></li>
+        </ol>
+        <div class="flow-notes">
+          <p class="flow-note reveal"><span aria-hidden="true">⏳</span> Se o comprador não retirar dentro do prazo, o produto volta ao feed.</p>
+          <p class="flow-note reveal"><span aria-hidden="true">⭐</span> Depois da retirada, mercado e comprador se avaliam.</p>
+          <p class="flow-note reveal"><span aria-hidden="true">💬</span> A plataforma não intermedia pagamentos: o acerto é feito direto com o mercado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 · EXPERIMENTE ===================== -->
+    <section class="section try" id="experimente" aria-labelledby="titulo-experimente" tabindex="-1">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">05 · Experimente</p>
+          <h2 id="titulo-experimente">O preço final aparece na hora.</h2>
+          <p>É assim que o mercado vê o cadastro: digita o preço normal e a porcentagem de desconto, e o site calcula o preço final. Teste abaixo.</p>
+        </div>
+        <div class="calc reveal">
+          <form class="calc-form" id="calcForm" novalidate>
+            <div class="field">
+              <label for="precoNormal">Preço normal (R$)</label>
+              <input id="precoNormal" type="text" inputmode="decimal" autocomplete="off"
+                     value="18,90" aria-describedby="calcErro">
+            </div>
+            <div class="field">
+              <label for="desconto">Desconto (%)</label>
+              <input id="desconto" type="text" inputmode="decimal" autocomplete="off"
+                     value="40" aria-describedby="calcErro">
+            </div>
+            <p class="calc-hint">Use vírgula ou ponto nos centavos. O desconto vai de 0 a 100.</p>
+          </form>
+          <div class="calc-result">
+            <p class="calc-label">Preço final</p>
+            <p class="calc-final" id="calcFinal" aria-live="polite">R$ 11,34</p>
+            <p class="calc-detail" id="calcDetalhe">De R$ 18,90 por R$ 11,34: economia de R$ 7,56.</p>
+            <p class="calc-error" id="calcErro"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 · SEGURANÇA E RESPONSABILIDADE ===================== -->
+    <section class="section safety" id="seguranca" aria-labelledby="titulo-seguranca" tabindex="-1">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">06 · Segurança &amp; responsabilidade</p>
+          <h2 id="titulo-seguranca">Desconto, sim. Produto vencido, nunca.</h2>
+          <p>Regras simples para que comprar perto da validade seja seguro.</p>
+        </div>
+        <div class="cards-4">
+          <article class="info-card reveal">
+            <div class="icon"><span aria-hidden="true">✅</span></div>
+            <h3>Só dentro da validade</h3>
+            <p>A plataforma aceita apenas produtos que ainda estão dentro do prazo de validade.</p>
+          </article>
+          <article class="info-card reveal">
+            <div class="icon"><span aria-hidden="true">📅</span></div>
+            <h3>Data sempre visível</h3>
+            <p>Toda oferta mostra a data de vencimento e o selo de dias restantes.</p>
+          </article>
+          <article class="info-card reveal">
+            <div class="icon"><span aria-hidden="true">🗑️</span></div>
+            <h3>Remoção automática</h3>
+            <p>Quando a data vence, o produto sai do feed automaticamente.</p>
+          </article>
+          <article class="info-card reveal">
+            <div class="icon"><span aria-hidden="true">📝</span></div>
+            <h3>Responsabilidade do mercado</h3>
+            <p>Informar a data verdadeira é responsabilidade do mercado que anuncia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 07 · BENEFÍCIOS + DOAÇÃO ===================== -->
+    <section class="section benefits" id="beneficios" aria-labelledby="titulo-beneficios" tabindex="-1">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">07 · Proposta de valor</p>
+          <h2 id="titulo-beneficios">Todo mundo ganha quando o alimento é aproveitado.</h2>
+          <p>A proposta do Tá no Prazo é transformar um problema de estoque em uma oportunidade de economia, venda e consumo mais consciente.</p>
+        </div>
+        <div class="benefit-layout">
+          <img class="benefit-image reveal" src="img/beneficios-compras.jpg" width="1100" height="960" loading="lazy"
+               alt="Compras de mercado sobre a mesa: bananas, legumes, caixas e garrafas">
+          <div class="benefit-list">
+            <article class="benefit-item reveal"><div class="check" aria-hidden="true">✓</div><div><h3>Menos perdas para o mercado</h3><p>O mercado recupera parte do investimento em produtos que poderiam acabar descartados.</p></div></article>
+            <article class="benefit-item reveal"><div class="check" aria-hidden="true">✓</div><div><h3>Mais economia para quem compra</h3><p>Famílias, restaurantes e eventos encontram produtos de qualidade com preço reduzido, por unidade, pack ou lote.</p></div></article>
+            <article class="benefit-item reveal"><div class="check" aria-hidden="true">✓</div><div><h3>Melhor aproveitamento dos alimentos</h3><p>Mais produtos chegam a quem vai consumir em vez de serem desperdiçados.</p></div></article>
+            <article class="benefit-item reveal"><div class="check" aria-hidden="true">✓</div><div><h3>Consumo consciente</h3><p>A tecnologia incentiva escolhas que conciliam economia e responsabilidade socioambiental.</p></div></article>
+          </div>
+        </div>
+
+        <!-- Card de doação -->
+        <article class="donation reveal" id="doacao" aria-labelledby="titulo-doacao">
+          <div class="donation-icon"><span aria-hidden="true">🤝</span></div>
+          <div>
+            <p class="eyebrow">Doação</p>
+            <h3 id="titulo-doacao">Quando vender não é a melhor saída, dá para doar.</h3>
+            <p>O mercado pode anunciar o produto com <strong>valor zero (R$ 0,00)</strong> para quem quiser retirar, ou buscar uma <strong>ONG cadastrada</strong> no site e entrar em contato com ela.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 08 · COMO O PROJETO SE SUSTENTA ===================== -->
+    <section class="section model" id="modelo" aria-labelledby="titulo-modelo" tabindex="-1">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">08 · Modelo de faturamento</p>
+          <h2 id="titulo-modelo">Como o projeto se sustenta.</h2>
+          <p>Primeiro, atrair mercados. Depois, oferecer vantagens para quem quiser ir além.</p>
+        </div>
+        <div class="model-grid">
+          <article class="model-card reveal">
+            <p class="model-when">No início</p>
+            <h3>Gratuito</h3>
+            <p>A plataforma começa sem custo, para atrair mercados e formar o catálogo de ofertas.</p>
+          </article>
+          <div class="model-arrow" aria-hidden="true">→</div>
+          <article class="model-card model-card--plano reveal">
+            <p class="model-when">Depois</p>
+            <h3>Plano para mercados</h3>
+            <p>Um plano pago com destaque no feed e relatórios para o mercado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 09 · FUTURO ===================== -->
+    <section class="section" id="futuro" aria-labelledby="titulo-futuro" tabindex="-1">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <p class="eyebrow">09 · Roadmap &amp; futuro</p>
+          <h2 id="titulo-futuro">Uma solução que pode evoluir junto com seus usuários.</h2>
+          <p>Com a validação da proposta e o retorno de mercados e compradores, novas funcionalidades poderão ampliar a experiência.</p>
+        </div>
+        <div class="roadmap-grid">
+          <article class="roadmap-card reveal"><p class="future">EVOLUÇÃO 01</p><h3><span aria-hidden="true">💬</span> Chat</h3><p>Conversa entre comprador e mercado para combinar horário e pagamento.</p></article>
+          <article class="roadmap-card reveal"><p class="future">EVOLUÇÃO 02</p><h3><span aria-hidden="true">🔔</span> Notificações</h3><p>Avisos sobre novas ofertas.</p></article>
+          <article class="roadmap-card reveal"><p class="future">EVOLUÇÃO 03</p><h3><span aria-hidden="true">🎚️</span> Filtros avançados</h3><p>Busca por categoria, faixa de preço e distância.</p></article>
+          <article class="roadmap-card reveal"><p class="future">EVOLUÇÃO 04</p><h3><span aria-hidden="true">📍</span> Geolocalização</h3><p>Ofertas e mercados visualizados em um mapa.</p></article>
+          <article class="roadmap-card reveal"><p class="future">EVOLUÇÃO 05</p><h3><span aria-hidden="true">🧾</span> Histórico de compras</h3><p>Registro das reservas e retiradas feitas pelo comprador.</p></article>
+          <article class="roadmap-card reveal"><p class="future">EVOLUÇÃO 06</p><h3><span aria-hidden="true">🌱</span> Relatórios de desperdício evitado</h3><p>Para os mercados acompanharem quanto deixaram de descartar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ENCERRAMENTO ===================== -->
+    <section class="closing" id="encerramento" aria-labelledby="titulo-encerramento">
+      <div class="closing-inner reveal">
+        <p class="eyebrow">Tecnologia com propósito</p>
+        <h2 id="titulo-encerramento">Tá no <span>Prazo.</span></h2>
+        <p>Uma plataforma para transformar produtos próximos da validade em oportunidades para mercados e compradores.</p>
+        <h2 class="closing-thanks">Obrigado!</h2>
+        <p>Estamos prontos para responder às suas dúvidas e sugestões.</p>
+        <p class="authors">Cauã Pereira de Campos • Felipe Martini • Andre Monteiro • Lucas Rodrigues de Freitas</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Tá no Prazo · Menos desperdício. Mais economia. | Projeto Multidisciplinar Integrador I · ADS · UniCesusc</p>
+  </footer>
+</body>
+</html>

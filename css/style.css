@@ -1,0 +1,1439 @@
+/* =========================================================
+   Tá no Prazo — folha de estilos
+   Organização: variáveis → reset → navegação → hero →
+   seções (na ordem da página) → rodapé → animações →
+   media queries
+   ========================================================= */
+
+
+/* ---------- 1. Variáveis (cores, sombras, medidas) ---------- */
+:root {
+  /* Verdes da marca, do mais escuro ao mais claro */
+  --green-950: #102c21;
+  --green-900: #153c2b;
+  --green-800: #1d5238;
+  --green-700: #28734b;
+  --green-500: #68a878;
+
+  --lime: #d6ef79;   /* destaque */
+  --cream: #f5f3e9;  /* fundo da página */
+  --paper: #fffef9;  /* fundo dos cards */
+  --ink: #1d2b22;    /* texto principal */
+  /* Texto secundário (cinza-verde). Era #68756b, mas o contraste sobre o
+     creme ficava em 4,3:1 (abaixo do mínimo AA de 4,5:1).
+     #56635a dá 5,7:1 no creme e 5,3:1 no #e9eddf. */
+  --muted: #56635a;
+
+  /* Cores dos selos de validade (vermelho / amarelo / verde) */
+  --urgent-bg: #fde3df;  --urgent-ink: #9b2c1c;   /* vence em até 2 dias */
+  --warn-bg: #fbefc2;    --warn-ink: #6d5200;     /* vence em 3 a 7 dias */
+  --ok-bg: #dff1e3;      --ok-ink: #1d5238;       /* vence em mais de 7 dias */
+
+  --line: rgba(24, 61, 42, .13);
+  --shadow: 0 24px 70px rgba(16, 44, 33, .12);
+  --radius: 28px;
+  --max: 1160px;     /* largura máxima do conteúdo */
+}
+
+
+/* ---------- 2. Reset e base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px; /* compensa a barra fixa ao clicar no menu */
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Seções recebem foco (tabindex="-1") quando clicamos no menu,
+   para quem navega pelo teclado; não precisam de contorno. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Contorno bem visível para quem navega com Tab */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+/* Link "Pular para o conteúdo": escondido até receber foco */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 40;
+  background: var(--lime);
+  color: var(--green-950);
+  font-weight: 800;
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+
+/* ---------- 3. Barra de progresso de rolagem ---------- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--lime);
+  width: 0; /* o JS altera a largura conforme a rolagem */
+  z-index: 30;
+}
+
+
+/* ---------- 4. Navegação ---------- */
+.nav {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(16, 44, 33, .92);
+  backdrop-filter: blur(16px);
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.nav-inner {
+  max-width: var(--max);
+  margin: auto;
+  padding: 13px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-weight: 900;
+  letter-spacing: -.7px;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--lime);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: .82rem;
+  color: rgba(255, 255, 255, .8);
+}
+
+.nav-links a {
+  position: relative;
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: var(--lime);
+}
+
+/* Link da seção que está na tela (o JS coloca a classe .active) */
+.nav-links a.active {
+  color: var(--lime);
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lime);
+}
+
+/* Botão "☰" — só aparece no celular (ver media queries) */
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, .3);
+  color: white;
+  border-radius: 12px;
+  padding: 7px 11px;
+}
+
+
+/* ---------- 5. Hero (abertura) ---------- */
+.hero {
+  min-height: 720px;
+  background: var(--green-950);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 140px 24px 100px;
+}
+
+/* Foto de fundo com degradê escuro por cima */
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 35, 25, .96) 0%, rgba(10, 35, 25, .86) 44%, rgba(10, 35, 25, .22) 100%),
+    url('../img/hero-hortifruti.jpg') center/cover;
+}
+
+/* Círculos decorativos no canto */
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(214, 239, 121, .25);
+  border-radius: 50%;
+  right: -160px;
+  bottom: -260px;
+  box-shadow: 0 0 0 50px rgba(214, 239, 121, .035), 0 0 0 100px rgba(214, 239, 121, .025);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  width: 100%;
+  margin: auto;
+}
+
+/* Texto pequeno em maiúsculas acima dos títulos (usado em toda a página) */
+.eyebrow {
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  font-weight: 800;
+  color: var(--green-700);
+  margin-bottom: 0;
+}
+
+.hero .eyebrow {
+  color: var(--lime);
+}
+
+h1 {
+  font-size: clamp(3.6rem, 9vw, 7.8rem);
+  line-height: .92;
+  letter-spacing: -.075em;
+  margin: 20px 0 22px;
+  max-width: 760px;
+}
+
+h1 span {
+  color: var(--lime);
+}
+
+.hero-sub {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  color: rgba(255, 255, 255, .83);
+  max-width: 590px;
+}
+
+.hero-tagline {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: .4px;
+  margin: 30px 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .9rem;
+  transition: .25s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: var(--green-950);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(214, 239, 121, .2);
+}
+
+.btn-ghost {
+  border-color: rgba(255, 255, 255, .35);
+  color: white;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
+.hero-authors {
+  margin-top: 58px;
+  color: rgba(255, 255, 255, .8); /* era .62 — mais legível sobre a foto */
+  font-size: .82rem;
+}
+
+.hero-authors strong {
+  display: block;
+  color: white;
+  font-size: .9rem;
+  margin-bottom: 5px;
+}
+
+
+/* ---------- 6. Estrutura comum das seções ---------- */
+.section {
+  padding: 110px 24px;
+}
+
+.section-inner {
+  max-width: var(--max);
+  margin: auto;
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: 52px;
+}
+
+.section-head h2 {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  margin: 12px 0 18px;
+}
+
+.section-head p {
+  font-size: 1.08rem;
+  color: var(--muted);
+  max-width: 650px;
+}
+
+/* Ícone quadrado arredondado (usado em vários cards) */
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #e8f1df;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  margin-bottom: 22px;
+}
+
+
+/* ---------- 7. Seção "O problema" ---------- */
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.problem-photo {
+  min-height: 500px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  background: var(--green-900); /* cor de fundo enquanto a foto carrega */
+}
+
+/* A foto preenche o bloco inteiro (era um background; virou <img> para ter texto alternativo) */
+.problem-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-label {
+  margin: 0;
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  background: rgba(16, 44, 33, .9);
+  color: white;
+  padding: 13px 17px;
+  border-radius: 16px;
+  font-size: .86rem;
+  font-weight: 700;
+  max-width: 250px;
+}
+
+.problem-content {
+  display: grid;
+  gap: 14px;
+}
+
+.stat-card {
+  background: var(--green-900);
+  color: white;
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 190px;
+}
+
+.stat-card .number {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -.07em;
+  line-height: 1;
+  color: var(--lime);
+  margin: 0;
+}
+
+.stat-card p {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, .8);
+  max-width: 330px;
+}
+
+.problem-point {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px 24px;
+}
+
+.problem-point h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.problem-point p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+/* Grade de 4 cards de informação (usada em "Segurança") */
+.cards-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.info-card {
+  background: var(--paper);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(16, 44, 33, .035);
+}
+
+.info-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 9px;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: .94rem;
+  margin: 0;
+}
+
+
+/* ---------- 8. Seção "Nicho" (público-alvo) ---------- */
+.audience {
+  background: #e9eddf;
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.audience-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+  display: grid;
+  grid-template-rows: 230px auto;
+}
+
+.audience-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.audience-body {
+  padding: 28px;
+}
+
+.audience-body h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.audience-body ul {
+  padding-left: 19px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.audience-body li {
+  margin: 8px 0;
+}
+
+.focus-note {
+  margin: 22px 0 0;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background: var(--green-900);
+  color: white;
+}
+
+.focus-note strong {
+  color: var(--lime);
+}
+
+
+/* ---------- 9. Seção "A solução" + mockup do celular ---------- */
+.solution {
+  background: var(--green-950);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.solution .section-head p {
+  color: rgba(255, 255, 255, .8); /* era .68 */
+}
+
+.solution .eyebrow {
+  color: var(--lime);
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+/* Fundo com círculos onde o celular fica */
+.phone-scene {
+  min-height: 570px;
+  padding: 44px 16px; /* espaço para o celular inclinado não encostar nas bordas */
+  border-radius: 32px;
+  background: linear-gradient(145deg, #244f38, #102c21);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.phone-scene:before,
+.phone-scene:after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(214, 239, 121, .18);
+  border-radius: 50%;
+  width: 440px;
+  height: 440px;
+}
+
+.phone-scene:after {
+  width: 540px;
+  height: 540px;
+}
+
+/* O "celular" */
+.phone {
+  width: 262px;
+  max-width: 100%;
+  background: #f9f8f1;
+  border-radius: 34px;
+  padding: 12px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .35);
+  position: relative;
+  z-index: 1;
+  transform: rotate(-4deg);
+}
+
+.phone-top {
+  height: 18px;
+  width: 76px;
+  border-radius: 20px;
+  background: #d8ddd3;
+  margin: 0 auto 12px;
+}
+
+.app-head {
+  background: var(--green-900);
+  border-radius: 22px;
+  padding: 18px;
+  color: white;
+}
+
+.app-head small {
+  color: var(--lime);
+  font-weight: 800;
+}
+
+.app-head .app-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 6px 0 0;
+}
+
+.app-search {
+  background: #edf0e8;
+  border-radius: 12px;
+  padding: 9px 10px;
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: .68rem;
+}
+
+/* Card de oferta dentro do celular */
+.offer {
+  background: white;
+  border-radius: 14px;
+  padding: 8px 9px 9px;
+  margin: 8px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
+  color: var(--ink);
+}
+
+/* Linha de cima: selo de validade + data */
+.offer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.offer-date {
+  font-size: .6rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Linha de baixo: foto + informações */
+.offer-body {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.offer img {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.offer b {
+  display: block;
+  font-size: .72rem;
+  line-height: 1.3;
+}
+
+.offer small {
+  display: block;
+  font-size: .62rem;
+  color: var(--muted);
+}
+
+/* Preço final, preço normal riscado e % de desconto */
+.offer-prices {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+  margin-top: 2px;
+}
+
+.price {
+  font-size: .82rem;
+  font-weight: 900;
+  color: var(--green-700);
+}
+
+.offer-prices s {
+  font-size: .6rem;
+  color: var(--muted);
+}
+
+.discount {
+  font-size: .58rem;
+  font-weight: 800;
+  background: var(--green-900);
+  color: var(--lime);
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+
+/* Etiqueta "Lote 10 un.", "Pack 6 un.", "Doação" */
+.tag {
+  display: inline-block;
+  font-size: .55rem;
+  font-weight: 800;
+  background: #edf0e8;
+  color: var(--green-800);
+  padding: 1px 5px;
+  border-radius: 6px;
+  vertical-align: 1px;
+}
+
+.tag--doacao {
+  background: var(--lime);
+  color: var(--green-950);
+}
+
+.offer--doacao {
+  outline: 2px dashed var(--green-500);
+  outline-offset: -2px;
+}
+
+/* Selo de validade: a cor muda conforme a urgência */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .6rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge--urgente  { background: var(--urgent-bg); color: var(--urgent-ink); } /* até 2 dias */
+.badge--atencao  { background: var(--warn-bg);   color: var(--warn-ink); }   /* 3 a 7 dias */
+.badge--tranquilo { background: var(--ok-bg);    color: var(--ok-ink); }     /* mais de 7 dias */
+
+.app-caption {
+  font-size: .62rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 10px 0 3px;
+}
+
+/* Lista de recursos ao lado do celular */
+.feature-list {
+  display: grid;
+  gap: 16px;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .13);
+}
+
+.feature:last-child {
+  border: 0;
+}
+
+.feature .icon {
+  margin: 0;
+  background: rgba(214, 239, 121, .13);
+  color: var(--lime);
+}
+
+.feature h3 {
+  margin: 0 0 5px;
+  font-size: 1.08rem;
+}
+
+.feature p {
+  margin: 0;
+  color: rgba(255, 255, 255, .8); /* era .67 */
+  font-size: .92rem;
+}
+
+
+/* ---------- 10. Seção "Como funciona" (passos) ---------- */
+.flow {
+  background: var(--paper);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  position: relative;
+  list-style: none; /* é uma lista <ol>: tiramos os números automáticos */
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  padding: 24px 18px;
+  border-radius: 20px;
+  background: #f0f2e9;
+  border: 1px solid var(--line);
+  position: relative;
+}
+
+.step-num {
+  font-size: .72rem;
+  letter-spacing: 1px;
+  font-weight: 900;
+  color: var(--green-700);
+  margin: 0;
+}
+
+.step h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+  margin: 14px 0 9px;
+}
+
+.step p {
+  font-size: .86rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Seta "→" entre um passo e outro */
+.step-arrow {
+  position: absolute;
+  right: -14px;
+  top: 36px;
+  z-index: 2;
+  color: var(--green-700);
+  font-size: 1.2rem;
+}
+
+/* Observações abaixo dos passos */
+.flow-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.flow-note {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px dashed rgba(24, 61, 42, .3);
+  font-size: .88rem;
+  color: var(--ink);
+}
+
+/* A última nota (sobre pagamentos) ganha destaque */
+.flow-note:last-child {
+  background: var(--green-900);
+  border-color: var(--green-900);
+  color: white;
+  font-weight: 700;
+}
+
+
+/* ---------- 11. Seção "Experimente" (calculadora de preço) ---------- */
+.calc {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.calc-form {
+  padding: 34px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-content: center;
+}
+
+.field label {
+  display: block;
+  font-weight: 800;
+  font-size: .9rem;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 12px 14px;
+  border: 2px solid rgba(24, 61, 42, .25);
+  border-radius: 14px;
+  background: white;
+}
+
+.field input:focus {
+  border-color: var(--green-700);
+}
+
+/* Campo com valor inválido (o JS coloca aria-invalid="true") */
+.field input[aria-invalid="true"] {
+  border-color: var(--urgent-ink);
+  background: #fff7f5;
+}
+
+.calc-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: .86rem;
+  color: var(--muted);
+}
+
+.calc-result {
+  background: var(--green-950);
+  color: white;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.calc-label {
+  margin: 0;
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  font-weight: 800;
+  color: var(--lime);
+}
+
+.calc-final {
+  margin: 6px 0 8px;
+  font-size: clamp(2.6rem, 6vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.calc-detail {
+  margin: 0;
+  color: rgba(255, 255, 255, .82);
+}
+
+.calc-error {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: #ffb4a6;
+}
+
+.calc-error:empty {
+  display: none;
+}
+
+
+/* ---------- 12. Seção "Segurança e responsabilidade" ---------- */
+.safety {
+  background: var(--green-900);
+  color: white;
+}
+
+.safety .eyebrow {
+  color: var(--lime);
+}
+
+.safety .section-head p {
+  color: rgba(255, 255, 255, .82);
+}
+
+.safety .info-card {
+  color: var(--ink);
+}
+
+
+/* ---------- 13. Seção "Benefícios" + card de doação ---------- */
+.benefits {
+  background: #e9eddf;
+}
+
+.benefit-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.benefit-image {
+  height: 480px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  width: 100%;
+}
+
+.benefit-list {
+  display: grid;
+  gap: 16px;
+}
+
+.benefit-item {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, .68);
+  padding: 20px;
+  border-radius: 18px;
+}
+
+/* Bolinha com "✓" */
+.check {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green-900);
+  color: var(--lime);
+  font-weight: 900;
+}
+
+.benefit-item h3 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+
+.benefit-item p {
+  font-size: .9rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Card de doação */
+.donation {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 30px 32px;
+  border-radius: var(--radius);
+  background: var(--green-950);
+  color: white;
+}
+
+.donation-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 2.1rem;
+  background: var(--lime);
+}
+
+.donation .eyebrow {
+  color: var(--lime);
+}
+
+.donation h3 {
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  line-height: 1.2;
+  margin: 6px 0 8px;
+}
+
+.donation p:last-child {
+  margin: 0;
+  color: rgba(255, 255, 255, .85);
+}
+
+.donation strong {
+  color: var(--lime);
+}
+
+
+/* ---------- 14. Seção "Como o projeto se sustenta" ---------- */
+.model {
+  background: var(--paper);
+}
+
+.model-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 18px;
+  align-items: stretch;
+  max-width: 900px;
+}
+
+.model-card {
+  padding: 30px;
+  border-radius: 24px;
+  background: #f0f2e9;
+  border: 1px solid var(--line);
+}
+
+.model-card--plano {
+  background: var(--green-900);
+  border-color: var(--green-900);
+  color: white;
+}
+
+.model-when {
+  margin: 0;
+  font-size: .72rem;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  font-weight: 900;
+  color: var(--green-700);
+}
+
+.model-card--plano .model-when {
+  color: var(--lime);
+}
+
+.model-card h3 {
+  font-size: 1.6rem;
+  letter-spacing: -.03em;
+  margin: 8px 0 8px;
+}
+
+.model-card p:last-child {
+  margin: 0;
+  color: var(--muted);
+}
+
+.model-card--plano p:last-child {
+  color: rgba(255, 255, 255, .85);
+}
+
+.model-arrow {
+  align-self: center;
+  font-size: 1.8rem;
+  color: var(--green-700);
+}
+
+
+/* ---------- 15. Seção "Futuro" (roadmap) ---------- */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.roadmap-card {
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.roadmap-card .future {
+  font-size: .72rem;
+  font-weight: 900;
+  color: var(--green-700);
+  letter-spacing: 1.3px;
+  margin: 0;
+}
+
+.roadmap-card h3 {
+  margin: 10px 0 7px;
+}
+
+.roadmap-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+
+/* ---------- 16. Encerramento ("Obrigado!") ---------- */
+.closing {
+  padding: 100px 24px;
+  background: var(--green-950);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-inner {
+  max-width: 800px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.closing h2 {
+  font-size: clamp(3rem, 8vw, 6.2rem);
+  line-height: .95;
+  letter-spacing: -.07em;
+  margin: 15px 0 20px;
+}
+
+.closing h2 span {
+  color: var(--lime);
+}
+
+/* Título menor "Obrigado!" (antes era um style="" no HTML) */
+.closing .closing-thanks {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  margin-top: 55px;
+}
+
+.closing p {
+  color: rgba(255, 255, 255, .82); /* era .72 */
+  font-size: 1.08rem;
+}
+
+.closing .authors {
+  margin: 45px 0 0;
+  font-size: .83rem;
+  color: rgba(255, 255, 255, .78); /* era .55 */
+}
+
+
+/* ---------- 17. Rodapé ---------- */
+footer {
+  padding: 18px 24px;
+  background: #0b2118;
+  color: rgba(255, 255, 255, .78); /* era .55 */
+  text-align: center;
+  font-size: .75rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+
+/* ---------- 18. Animação de entrada (.reveal) ---------- */
+/* Só vale quando o JS está ativo (classe .js no <html>).
+   Sem JS, nada fica escondido.
+   O elemento começa invisível e um pouco abaixo;
+   o JS adiciona a classe .visible quando ele aparece na tela. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .75s ease, transform .75s ease;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ---------- 19. Media queries (responsividade) ---------- */
+
+/* Menu compacto (até 1024px): com 8 links, o menu completo
+   não cabe em telas médias, então ele vira a lista do botão ☰ */
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 58px;
+    left: 0;
+    right: 0;
+    background: var(--green-950);
+    padding: 18px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 6px 0;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .cards-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Tablets e telas médias (até 850px) */
+@media (max-width: 850px) {
+  .problem-grid,
+  .solution-grid,
+  .benefit-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .problem-photo {
+    min-height: 340px;
+  }
+
+  .phone-scene {
+    min-height: 500px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .step-arrow {
+    display: none;
+  }
+
+  .roadmap-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Notas e calculadora: um bloco embaixo do outro */
+  .flow-notes,
+  .calc {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celulares (até 560px) */
+@media (max-width: 560px) {
+  .section {
+    padding: 78px 18px;
+  }
+
+  .hero {
+    min-height: 670px;
+    padding: 125px 20px 75px;
+  }
+
+  .nav-inner {
+    padding: 12px 18px;
+  }
+
+  .hero-authors {
+    margin-top: 38px;
+  }
+
+  .cards-4,
+  .audience-grid,
+  .roadmap-grid,
+  .steps,
+  .calc-form {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-form,
+  .calc-result {
+    padding: 24px;
+  }
+
+  /* Modelo de faturamento: um card embaixo do outro, seta para baixo */
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .model-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .donation {
+    grid-template-columns: 1fr;
+    padding: 26px 22px;
+  }
+
+  .photo-label {
+    right: 22px;
+  }
+
+  .audience-card {
+    grid-template-rows: 190px auto;
+  }
+
+  .audience-card img {
+    height: 190px;
+  }
+
+  .phone-scene {
+    min-height: 470px;
+  }
+
+  .benefit-image {
+    height: 330px;
+  }
+
+  .section-head {
+    margin-bottom: 34px;
+  }
+}
+
+/* Para quem prefere menos movimento: desliga animações */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
